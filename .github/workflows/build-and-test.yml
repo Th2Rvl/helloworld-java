@@ -1,0 +1,25 @@
+name: Build and test
+
+on: 
+  workflow_dispatch:
+  push:
+    branches: main  
+
+env:
+  DEPLOY_ENV: production
+
+jobs:
+  build:
+    name: Contrusction package jar
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v6.1.0
+      - name: Installer le JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Build Maven (sans les tests)
+        run: mvn clean package -DskipTestso    
+      
