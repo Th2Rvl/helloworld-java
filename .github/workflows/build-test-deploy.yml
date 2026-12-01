@@ -71,7 +71,7 @@ jobs:
   deploy:
     name: Deploy to Production
     runs-on: ubuntu-24.04
-    needs: build, test
+    needs: [build, test]
     steps:
       - name: Download a Build Artifact
         uses: actions/download-artifact@v8.0.2
