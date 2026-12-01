@@ -69,22 +69,17 @@ jobs:
         run: mvn test
 
   deploy:
-    name: Deploy to Production
+    name: Deploy Application
     runs-on: ubuntu-24.04
     needs: [build, test]
     steps:
-      - name: Download a Build Artifact
-        uses: actions/download-artifact@v8.0.2
+      - name: Télécharger l'artifact
+        uses: actions/download-artifact@v4
         with:
-          # Name of the artifact to download. If unspecified, all artifacts for the run are downloaded.
           name: helloworld-${{ env.DEPLOY_ENV }}
-          # IDs of the artifacts to download, comma-separated. Either inputs `artifact-ids` or `name` can be used, but not both.
-          artifact-ids: # optional
-          # Destination path. Supports basic tilde expansion. Defaults to $GITHUB_WORKSPACE
           path: ./artifacts
+
       - name: Simulation de déploiement
-        run: echo "Déploiement de l'application vers l'environnement ${{ env.DEPLOY_ENV }} avec le fichier JAR téléchargé."
-        ls -l ./artifact
-
-
-
+        run: |
+          echo "Déploiement de helloworld vers l'environnement ${{ env.DEPLOY_ENV }}"
+          ls -l ./artifacts
