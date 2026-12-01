@@ -55,7 +55,15 @@ jobs:
         with:      
           path: ${{ github.workspace }}/.m2/repository
           key: maven-${{ runner.os }}-${{ hashFiles('**/pom.xml') }}
+      
       - name: Affichage de l'environnement
         run: echo "DEPLOY_ENV=${{ env.DEPLOY_ENV }}"
+      
       - name: Run Maven Tests
-        run: mvn test    
+        run: mvn test
+
+      - name: Archiver le JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: helloworld-${{ env.DEPLOY_ENV }}
+          path: target/helloworld-1.0-SNAPSHOT.jar
